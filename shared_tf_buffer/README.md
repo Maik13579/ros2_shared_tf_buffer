@@ -24,6 +24,46 @@ target_link_libraries(my_target PRIVATE shared_tf_buffer::shared_tf_buffer)
 Consumers call the same factory and receive the same buffer. Transform queries
 use the TF2 API and exceptions. The listener fills the buffer as messages arrive.
 
+## TF message filter
+
+`tf2_ros::MessageFilter` uses the shared buffer and its timer interface. This
+node queues points until their transform to `map` is available:
+
+```cpp
+#include <geometry_msgs/msg/point_stamped.hpp>
+#include <message_filters/subscriber.hpp>
+#include <shared_tf_buffer/shared_tf_buffer.hpp>
+#include <tf2_ros/message_filter.hpp>
+
+class FilteredPoints : public rclcpp::Node
+{
+  using Point = geometry_msgs::msg::PointStamped;
+  using Filter = tf2_ros::MessageFilter<Point>;
+
+public:
+  FilteredPoints()
+  : Node("filtered_points"), buffer_(shared_tf_buffer::SharedTfBuffer::get())
+  {
+    input_.subscribe(this, "points", rmw_qos_profile_sensor_data);
+    filter_ = std::make_unique<Filter>(input_, *buffer_, "map", 10,
+      get_node_logging_interface(), get_node_clock_interface(), std::chrono::seconds(1));
+    filter_->registerCallback([this](const Point::ConstSharedPtr & point) {
+      RCLCPP_INFO(get_logger(), "TF ready for point in %s", point->header.frame_id.c_str());
+    });
+  }
+
+private:
+  std::shared_ptr<tf2_ros::Buffer> buffer_;
+  message_filters::Subscriber<Point> input_;
+  std::unique_ptr<Filter> filter_;
+};
+```
+
+Declare `message_filters` and `geometry_msgs` dependencies for this example.
+Member order keeps the buffer alive through filter destruction and cancellation
+of queued requests. Filter callbacks can run on the shared TF executor thread.
+Use `SHARED_TF_BUFFER_USE_SIM_TIME=true` with simulation clocks.
+
 ## Configuration
 
 Set these environment variables before the first acquisition:

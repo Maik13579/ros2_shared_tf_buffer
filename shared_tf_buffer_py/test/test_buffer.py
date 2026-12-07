@@ -4,9 +4,6 @@ import ctypes
 import gc
 import os
 import threading
-import time
-import uuid
-import weakref
 
 import pytest
 import rclpy
@@ -20,57 +17,7 @@ from rclpy.time import Time
 from tf2_msgs.msg import TFMessage
 
 from shared_tf_buffer_py import SharedTfBuffer
-
-
-@pytest.fixture(autouse=True)
-def settings(monkeypatch):
-    gc.collect()
-    buffers = weakref.WeakSet()
-    acquire = SharedTfBuffer.get
-
-    def tracked_get():
-        buffer = acquire()
-        buffers.add(buffer)
-        return buffer
-
-    monkeypatch.setattr(SharedTfBuffer, 'get', staticmethod(tracked_get))
-    for suffix in ('CACHE_TIME_SECONDS', 'STATIC_ONLY', 'USE_SIM_TIME', 'TF_TOPIC', 'TF_STATIC_TOPIC'):
-        monkeypatch.delenv('SHARED_TF_BUFFER_' + suffix, raising=False)
-    namespace = '/shared_tf_python_' + uuid.uuid4().hex
-    monkeypatch.setenv('SHARED_TF_BUFFER_TF_TOPIC', namespace + '/tf')
-    monkeypatch.setenv('SHARED_TF_BUFFER_TF_STATIC_TOPIC', namespace + '/tf_static')
-    yield namespace
-    # Failed assertions retain wrappers through tracebacks; release their native owners.
-    for buffer in buffers:
-        buffer._buffer = None
-    gc.collect()
-
-
-@pytest.fixture
-def node(settings):
-    rclpy.init()
-    helper = rclpy.create_node('python_observer', namespace=settings)
-    yield helper
-    helper.destroy_node()
-    rclpy.shutdown()
-
-
-def wait(predicate, timeout=5.0):
-    deadline = time.monotonic() + timeout
-    while not predicate():
-        if time.monotonic() >= deadline:
-            raise AssertionError('Condition timed out')
-        time.sleep(0.005)
-
-
-def transform(parent='base', child='laser', x=2.0):
-    message = TransformStamped()
-    message.header.frame_id = parent
-    message.child_frame_id = child
-    message.header.stamp.sec = 100
-    message.transform.translation.x = x
-    message.transform.rotation.w = 1.0
-    return message
+from utilities import transform, wait
 
 
 def test_shares_with_an_independent_cpp_consumer():

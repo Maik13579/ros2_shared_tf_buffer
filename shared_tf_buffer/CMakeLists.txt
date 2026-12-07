@@ -1,7 +1,7 @@
 # Copyright 2026 Maik Knof
 # SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.16)
-project(shared_tf_buffer VERSION 0.1.0)
+project(shared_tf_buffer VERSION 0.2.0)
 
 find_package(ament_cmake REQUIRED)
 find_package(Threads REQUIRED)
@@ -31,6 +31,7 @@ if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   find_package(geometry_msgs REQUIRED)
   find_package(rosgraph_msgs REQUIRED)
+  find_package(message_filters REQUIRED)
   foreach(consumer IN ITEMS a b)
     add_library(test_consumer_${consumer} SHARED test/consumer.cpp)
     target_compile_definitions(test_consumer_${consumer} PRIVATE
@@ -38,9 +39,11 @@ if(BUILD_TESTING)
     target_link_libraries(test_consumer_${consumer} PRIVATE ${PROJECT_NAME})
   endforeach()
   ament_add_gtest(test_shared_tf_buffer
-    test/test_registry.cpp test/test_reception.cpp test/test_lifetime.cpp TIMEOUT 120)
+    test/test_registry.cpp test/test_reception.cpp test/test_lifetime.cpp
+    test/test_message_filter.cpp TIMEOUT 120)
   target_link_libraries(test_shared_tf_buffer ${PROJECT_NAME}
-    test_consumer_a test_consumer_b ${tf2_msgs_TARGETS} ${rosgraph_msgs_TARGETS})
+    test_consumer_a test_consumer_b message_filters::message_filters
+    ${geometry_msgs_TARGETS} ${tf2_msgs_TARGETS} ${rosgraph_msgs_TARGETS})
   ament_add_gtest(test_configuration test/test_configuration.cpp TIMEOUT 30)
   target_include_directories(test_configuration PRIVATE src)
   target_link_libraries(test_configuration ${PROJECT_NAME})

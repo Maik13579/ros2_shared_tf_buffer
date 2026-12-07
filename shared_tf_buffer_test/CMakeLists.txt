@@ -1,7 +1,7 @@
 # Copyright 2026 Maik Knof
 # SPDX-License-Identifier: Apache-2.0
 cmake_minimum_required(VERSION 3.16)
-project(shared_tf_buffer_test VERSION 0.1.0)
+project(shared_tf_buffer_test VERSION 0.2.0)
 
 find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_python REQUIRED)

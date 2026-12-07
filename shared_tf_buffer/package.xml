@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>shared_tf_buffer</name>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <description>A shared C++ TF2 buffer and listener for ROS 2 nodes with automatic lifetime management.</description>
   <maintainer email="maik.knof@gmx.de">Maik Knof</maintainer>
   <license>Apache-2.0</license>
@@ -13,6 +13,7 @@
   <depend>tf2_ros</depend>
   <test_depend>ament_cmake_gtest</test_depend>
   <test_depend>geometry_msgs</test_depend>
+  <test_depend>message_filters</test_depend>
   <test_depend>rosgraph_msgs</test_depend>
   <export><build_type>ament_cmake</build_type></export>
 </package>
