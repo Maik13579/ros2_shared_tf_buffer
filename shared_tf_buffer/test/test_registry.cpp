@@ -20,8 +20,10 @@ TEST_F(BufferTest, SharesBetweenLibrariesAndUsesTheDefaultContext)
   EXPECT_TRUE(rclcpp::ok());
   const auto name = listener_name();
   EXPECT_EQ(name.find("shared_tf_buffer_"), 0u);
-  EXPECT_EQ(helper_->count_subscribers(ns_ + "/tf"), 1u);
-  EXPECT_EQ(helper_->get_service_names_and_types().count("/" + name + "/tf2_frames"), 1u);
+  wait([&]() {return helper_->count_subscribers(ns_ + "/tf") == 1u;});
+  wait([&]() {
+      return helper_->get_service_names_and_types().count("/" + name + "/tf2_frames") == 1u;
+    });
 }
 
 TEST_F(BufferTest, ConcurrentFirstAcquisitionCreatesOneInstance)

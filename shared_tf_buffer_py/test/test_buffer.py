@@ -6,6 +6,7 @@ import os
 import threading
 import time
 import uuid
+import weakref
 
 import pytest
 import rclpy
@@ -24,12 +25,24 @@ from shared_tf_buffer_py import SharedTfBuffer
 @pytest.fixture(autouse=True)
 def settings(monkeypatch):
     gc.collect()
+    buffers = weakref.WeakSet()
+    acquire = SharedTfBuffer.get
+
+    def tracked_get():
+        buffer = acquire()
+        buffers.add(buffer)
+        return buffer
+
+    monkeypatch.setattr(SharedTfBuffer, 'get', staticmethod(tracked_get))
     for suffix in ('CACHE_TIME_SECONDS', 'STATIC_ONLY', 'USE_SIM_TIME', 'TF_TOPIC', 'TF_STATIC_TOPIC'):
         monkeypatch.delenv('SHARED_TF_BUFFER_' + suffix, raising=False)
     namespace = '/shared_tf_python_' + uuid.uuid4().hex
     monkeypatch.setenv('SHARED_TF_BUFFER_TF_TOPIC', namespace + '/tf')
     monkeypatch.setenv('SHARED_TF_BUFFER_TF_STATIC_TOPIC', namespace + '/tf_static')
     yield namespace
+    # Failed assertions retain wrappers through tracebacks; release their native owners.
+    for buffer in buffers:
+        buffer._buffer = None
     gc.collect()
 
 
@@ -114,12 +127,21 @@ def test_blocking_lookup_releases_the_gil(node):
     publisher = node.create_publisher(TFMessage, 'tf', 100)
     wait(lambda: publisher.get_subscription_count() == 1)
     message = TFMessage(transforms=[transform('map', 'base', 4.0)])
-    worker = threading.Timer(0.05, publisher.publish, args=(message,))
+    stop = threading.Event()
+
+    def publish():
+        # Discovery can precede data delivery readiness; keep publishing during the lookup.
+        while not stop.wait(0.05):
+            message.transforms[0].header.stamp = node.get_clock().now().to_msg()
+            publisher.publish(message)
+
+    worker = threading.Thread(target=publish)
     worker.start()
     try:
         result = buffer.lookup_transform('map', 'base', timeout=Duration(seconds=2))
         assert result.transform.translation.x == 4.0
     finally:
+        stop.set()
         worker.join()
 
 
