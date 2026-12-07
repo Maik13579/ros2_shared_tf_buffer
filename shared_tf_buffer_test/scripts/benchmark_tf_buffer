@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+# Copyright 2026 Maik Knof
+# SPDX-License-Identifier: Apache-2.0
+from shared_tf_buffer_test.benchmark import main
+
+if __name__ == '__main__':
+    raise SystemExit(main())

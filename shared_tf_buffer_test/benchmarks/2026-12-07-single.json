@@ -1,0 +1,2983 @@
+{
+  "environment": {
+    "date_utc": "2026-12-07T18:39:15.122917+00:00",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "affinity_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "cpu_max": "max 100000",
+    "load_average": [
+      1.2900390625,
+      1.4423828125,
+      1.26513671875
+    ],
+    "python": "3.12.3",
+    "ros_distro": "jazzy",
+    "rmw": "rmw_fastrtps_cpp",
+    "packages": {
+      "rclcpp": "28.1.18",
+      "rclpy": "7.1.11",
+      "tf2": "0.36.20",
+      "tf2_ros": "0.36.20",
+      "tf2_ros_py": "0.36.20",
+      "shared_tf_buffer": "0.1.0"
+    },
+    "cache_time_seconds": 10,
+    "qos": "reliable, volatile, keep_last=100",
+    "lookup_schedule": "one uniform random offset per polling slot; seed=42; missed slots skipped",
+    "latency_clock": "CLOCK_REALTIME; publisher and consumer on the same host"
+  },
+  "settings": {
+    "rates": [
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "transforms_per_message": [
+      1,
+      32
+    ],
+    "buffers": [
+      1
+    ],
+    "repetitions": 3,
+    "duration": 3.0,
+    "warmup": 1.0,
+    "lookup_hz": 1000.0,
+    "output": "/root/ros2_ws/src/ros2_shared_tf_buffer/shared_tf_buffer_test/benchmarks/2026-12-07-single.json"
+  },
+  "runs": [
+    {
+      "backend": "python",
+      "target_hz": 10.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000130106,
+        "cpu_seconds": 0.030417026,
+        "cpu_percent": 1.013856897044851,
+        "rss_mib": 68.68359375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.99366874435262,
+        "publisher_cpu_percent": 0.36403210928457863,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000739247,
+        "cpu_seconds": 0.254030407,
+        "cpu_percent": 8.465594178300158,
+        "rss_mib": 68.94921875,
+        "lookup_hz": 830.795279027455,
+        "lookup_us": {
+          "count": 2493,
+          "mean": 60.456124749298034,
+          "median": 45.341,
+          "p95": 168.2958,
+          "min": 9.352,
+          "max": 414.582
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.2826202666666666,
+          "median": 1.2027809999999999,
+          "p95": 1.84008365,
+          "min": 0.673198,
+          "max": 1.849186
+        },
+        "latest_transform_age_ms": {
+          "count": 2493,
+          "mean": 50.54098686883273,
+          "median": 50.637248,
+          "p95": 95.173184,
+          "min": 0.673198,
+          "max": 100.324057
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.987876552305494,
+        "publisher_cpu_percent": 0.3458929161954044,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "shared",
+      "target_hz": 10.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000073774,
+        "cpu_seconds": 0.008494597,
+        "cpu_percent": 0.28314627038901613,
+        "rss_mib": 67.17578125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.996778924533688,
+        "publisher_cpu_percent": 0.3578715897179149,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000974816,
+        "cpu_seconds": 0.229797923,
+        "cpu_percent": 7.65744256748871,
+        "rss_mib": 67.4296875,
+        "lookup_hz": 864.3857942991815,
+        "lookup_us": {
+          "count": 2594,
+          "mean": 55.6239599074788,
+          "median": 40.766999999999996,
+          "p95": 158.35199999999998,
+          "min": 7.763,
+          "max": 388.775
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.0796088333333334,
+          "median": 0.963194,
+          "p95": 1.9770940999999997,
+          "min": 0.358783,
+          "max": 2.177031
+        },
+        "latest_transform_age_ms": {
+          "count": 2594,
+          "mean": 50.41207703700848,
+          "median": 50.196218,
+          "p95": 95.54334399999999,
+          "min": 0.358783,
+          "max": 100.612491
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.986406965542027,
+        "publisher_cpu_percent": 0.325493619832555,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "python",
+      "target_hz": 10.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.00009462,
+        "cpu_seconds": 0.049671556,
+        "cpu_percent": 1.6556663136178018,
+        "rss_mib": 68.7734375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.996273385949626,
+        "publisher_cpu_percent": 0.38221061175653365,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000344536,
+        "cpu_seconds": 0.295334877,
+        "cpu_percent": 9.843365435415448,
+        "rss_mib": 69.125,
+        "lookup_hz": 850.5689827883153,
+        "lookup_us": {
+          "count": 2552,
+          "mean": 65.00476175548589,
+          "median": 47.033500000000004,
+          "p95": 176.53834999999995,
+          "min": 9.659,
+          "max": 473.681
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.8473674333333334,
+          "median": 1.8560585,
+          "p95": 2.3153181,
+          "min": 1.424245,
+          "max": 2.84147
+        },
+        "latest_transform_age_ms": {
+          "count": 2552,
+          "mean": 50.72593247923197,
+          "median": 50.7900575,
+          "p95": 95.39218869999999,
+          "min": 1.424245,
+          "max": 100.684365
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.985704013449098,
+        "publisher_cpu_percent": 0.3829598373360238,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "shared",
+      "target_hz": 10.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.00012591,
+        "cpu_seconds": 0.0098858,
+        "cpu_percent": 0.32951283701289724,
+        "rss_mib": 67.47265625,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.995765383956975,
+        "publisher_cpu_percent": 0.3859422990185015,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000399373,
+        "cpu_seconds": 0.252330742,
+        "cpu_percent": 8.409905170314138,
+        "rss_mib": 67.85546875,
+        "lookup_hz": 844.8875249115044,
+        "lookup_us": {
+          "count": 2535,
+          "mean": 61.79433451676529,
+          "median": 42.656,
+          "p95": 182.72149999999993,
+          "min": 7.937,
+          "max": 433.072
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.2607624,
+          "median": 1.1961365000000002,
+          "p95": 2.2454465999999997,
+          "min": 0.31312,
+          "max": 2.311866
+        },
+        "latest_transform_age_ms": {
+          "count": 2535,
+          "mean": 50.65401515502958,
+          "median": 50.514877,
+          "p95": 95.61771659999997,
+          "min": 0.31312,
+          "max": 100.615642
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.985758321467681,
+        "publisher_cpu_percent": 0.34461254726303936,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "python",
+      "target_hz": 100.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.00022903,
+        "cpu_seconds": 0.247404322,
+        "cpu_percent": 8.246181192373838,
+        "rss_mib": 68.64453125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.9525998117666,
+        "publisher_cpu_percent": 2.949702272523642,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000850163,
+        "cpu_seconds": 0.446611654,
+        "cpu_percent": 14.882837520734952,
+        "rss_mib": 68.921875,
+        "lookup_hz": 851.7586221115166,
+        "lookup_us": {
+          "count": 2556,
+          "mean": 60.2740289514867,
+          "median": 47.2195,
+          "p95": 151.654,
+          "min": 10.452,
+          "max": 395.997
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.1732182,
+          "median": 1.1585649999999998,
+          "p95": 1.6141789,
+          "min": 0.484338,
+          "max": 2.01085
+        },
+        "latest_transform_age_ms": {
+          "count": 2556,
+          "mean": 5.4503557535211264,
+          "median": 5.43419,
+          "p95": 9.878635249999999,
+          "min": 0.484338,
+          "max": 10.648656
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 100.1530014111162,
+        "publisher_cpu_percent": 2.801439294990109,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "shared",
+      "target_hz": 100.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000133701,
+        "cpu_seconds": 0.064749948,
+        "cpu_percent": 2.158235413922308,
+        "rss_mib": 67.08984375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.96039665712829,
+        "publisher_cpu_percent": 2.6045611313905006,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000893319,
+        "cpu_seconds": 0.255407323,
+        "cpu_percent": 8.51104307450391,
+        "rss_mib": 67.390625,
+        "lookup_hz": 861.743396083718,
+        "lookup_us": {
+          "count": 2586,
+          "mean": 48.00784068058778,
+          "median": 38.596000000000004,
+          "p95": 123.60925,
+          "min": 7.625,
+          "max": 444.438
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.0619271566666666,
+          "median": 0.9672135,
+          "p95": 1.8789301,
+          "min": 0.188984,
+          "max": 2.098292
+        },
+        "latest_transform_age_ms": {
+          "count": 2586,
+          "mean": 5.349788196442382,
+          "median": 5.3603369999999995,
+          "p95": 9.88146825,
+          "min": 0.188984,
+          "max": 10.634656
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 99.87816777862557,
+        "publisher_cpu_percent": 2.541697915701611,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "python",
+      "target_hz": 100.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000082081,
+        "cpu_seconds": 0.415605345,
+        "cpu_percent": 13.853132473677809,
+        "rss_mib": 70.19921875,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.95730067344662,
+        "publisher_cpu_percent": 3.0388986564405025,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000557613,
+        "cpu_seconds": 0.612657907,
+        "cpu_percent": 20.41813509414525,
+        "rss_mib": 71.47265625,
+        "lookup_hz": 802.1842305482172,
+        "lookup_us": {
+          "count": 2407,
+          "mean": 64.72844661404238,
+          "median": 49.999,
+          "p95": 161.31059999999997,
+          "min": 11.509,
+          "max": 363.398
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.5600132666666666,
+          "median": 1.5493795,
+          "p95": 2.1201896000000002,
+          "min": 0.885894,
+          "max": 2.836993
+        },
+        "latest_transform_age_ms": {
+          "count": 2407,
+          "mean": 5.6226198300789365,
+          "median": 5.551661,
+          "p95": 9.929712199999997,
+          "min": 0.885894,
+          "max": 10.7069
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 99.88958159035863,
+        "publisher_cpu_percent": 2.8831947364167894,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "shared",
+      "target_hz": 100.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000240945,
+        "cpu_seconds": 0.085171871,
+        "cpu_percent": 2.838834365684587,
+        "rss_mib": 68.53515625,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.95759129261505,
+        "publisher_cpu_percent": 2.9760535920040145,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000105764,
+        "cpu_seconds": 0.329023785,
+        "cpu_percent": 10.967072859502029,
+        "rss_mib": 69.828125,
+        "lookup_hz": 848.9700698431776,
+        "lookup_us": {
+          "count": 2547,
+          "mean": 62.772019238319594,
+          "median": 43.339,
+          "p95": 184.38819999999996,
+          "min": 8.247,
+          "max": 397.909
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.16068642,
+          "median": 1.1150985,
+          "p95": 1.8371985000000002,
+          "min": 0.315092,
+          "max": 2.193196
+        },
+        "latest_transform_age_ms": {
+          "count": 2547,
+          "mean": 5.5145332261484095,
+          "median": 5.534516,
+          "p95": 9.9944987,
+          "min": 0.315092,
+          "max": 10.778017
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 99.86642329933909,
+        "publisher_cpu_percent": 2.742030387201487,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "python",
+      "target_hz": 1000.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000084341,
+        "cpu_seconds": 0.891679144,
+        "cpu_percent": 29.721802544483864,
+        "rss_mib": 69.0703125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 999.9563324634182,
+        "publisher_cpu_percent": 7.775563211226272,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.00092887,
+        "cpu_seconds": 1.133635684,
+        "cpu_percent": 37.77615975283013,
+        "rss_mib": 69.66796875,
+        "lookup_hz": 883.7263776931841,
+        "lookup_us": {
+          "count": 2652,
+          "mean": 48.90302790346908,
+          "median": 44.7405,
+          "p95": 93.88244999999986,
+          "min": 11.138,
+          "max": 254.635
+        },
+        "update_latency_ms": {
+          "count": 2513,
+          "mean": 0.7212270302427377,
+          "median": 0.721374,
+          "p95": 1.1231292,
+          "min": 0.220459,
+          "max": 1.507903
+        },
+        "latest_transform_age_ms": {
+          "count": 2652,
+          "mean": 0.748588641025641,
+          "median": 0.7442075,
+          "p95": 1.1808684999999997,
+          "min": 0.220459,
+          "max": 4.492338
+        },
+        "sequence_advance": [
+          3000
+        ],
+        "publisher_hz": 1000.1615319080971,
+        "publisher_cpu_percent": 7.339132502501355,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "shared",
+      "target_hz": 1000.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000079921,
+        "cpu_seconds": 0.29425389,
+        "cpu_percent": 9.808201706237146,
+        "rss_mib": 67.6484375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 999.8698066892597,
+        "publisher_cpu_percent": 9.027476979029723,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.001036261,
+        "cpu_seconds": 0.455039011,
+        "cpu_percent": 15.162729518248897,
+        "rss_mib": 68.28125,
+        "lookup_hz": 874.031425107129,
+        "lookup_us": {
+          "count": 2623,
+          "mean": 47.943304994281355,
+          "median": 39.326,
+          "p95": 117.14300000000003,
+          "min": 7.801,
+          "max": 393.564
+        },
+        "update_latency_ms": {
+          "count": 2562,
+          "mean": 0.6647662580015613,
+          "median": 0.6498315,
+          "p95": 1.12572755,
+          "min": 0.075776,
+          "max": 1.9672
+        },
+        "latest_transform_age_ms": {
+          "count": 2623,
+          "mean": 0.6781708242470453,
+          "median": 0.660326,
+          "p95": 1.1672326,
+          "min": 0.075776,
+          "max": 2.365375
+        },
+        "sequence_advance": [
+          3000
+        ],
+        "publisher_hz": 1000.0652019215624,
+        "publisher_cpu_percent": 8.700257752345617,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "python",
+      "target_hz": 1000.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000694449,
+        "cpu_seconds": 2.182882632,
+        "cpu_percent": 72.74591495736793,
+        "rss_mib": 82.328125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 1000.1623541360657,
+        "publisher_cpu_percent": 5.612744548741025,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000723855,
+        "cpu_seconds": 2.250380344,
+        "cpu_percent": 74.99458306535841,
+        "rss_mib": 92.84375,
+        "lookup_hz": 822.8014703472273,
+        "lookup_us": {
+          "count": 2469,
+          "mean": 44.18626812474686,
+          "median": 39.162,
+          "p95": 91.03519999999999,
+          "min": 10.679,
+          "max": 254.114
+        },
+        "update_latency_ms": {
+          "count": 2420,
+          "mean": 0.8541517297520661,
+          "median": 0.8397475,
+          "p95": 1.1213920499999999,
+          "min": 0.529209,
+          "max": 6.771485
+        },
+        "latest_transform_age_ms": {
+          "count": 2469,
+          "mean": 0.8616239785338193,
+          "median": 0.844422,
+          "p95": 1.1564104,
+          "min": 0.529209,
+          "max": 6.771485
+        },
+        "sequence_advance": [
+          3000
+        ],
+        "publisher_hz": 1000.0966537189494,
+        "publisher_cpu_percent": 6.1107713434848,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "shared",
+      "target_hz": 1000.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000100515,
+        "cpu_seconds": 0.3071837,
+        "cpu_percent": 10.239113605165326,
+        "rss_mib": 80.75,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 999.8518709957692,
+        "publisher_cpu_percent": 6.84770916416458,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.001053376,
+        "cpu_seconds": 0.490735932,
+        "cpu_percent": 16.352122755446786,
+        "rss_mib": 91.34375,
+        "lookup_hz": 871.6939261796055,
+        "lookup_us": {
+          "count": 2616,
+          "mean": 50.89987194189602,
+          "median": 41.351,
+          "p95": 125.715,
+          "min": 7.873,
+          "max": 350.717
+        },
+        "update_latency_ms": {
+          "count": 2306,
+          "mean": 0.6598820424978318,
+          "median": 0.6423185,
+          "p95": 1.15033825,
+          "min": 0.0574,
+          "max": 1.524222
+        },
+        "latest_transform_age_ms": {
+          "count": 2616,
+          "mean": 0.6804594036697248,
+          "median": 0.6828339999999999,
+          "p95": 1.1502827500000001,
+          "min": 0.0574,
+          "max": 2.788767
+        },
+        "sequence_advance": [
+          2999
+        ],
+        "publisher_hz": 999.793363399459,
+        "publisher_cpu_percent": 6.288877830525352,
+        "subscriptions": 1
+      },
+      "repetition": 1
+    },
+    {
+      "backend": "shared",
+      "target_hz": 10.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000077122,
+        "cpu_seconds": 0.009269629,
+        "cpu_percent": 0.30897969028944183,
+        "rss_mib": 67.03125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.995633567406216,
+        "publisher_cpu_percent": 0.3858791015552179,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000459128,
+        "cpu_seconds": 0.240238642,
+        "cpu_percent": 8.006729362120476,
+        "rss_mib": 67.296875,
+        "lookup_hz": 849.5366513121188,
+        "lookup_us": {
+          "count": 2549,
+          "mean": 59.438029030992546,
+          "median": 42.633,
+          "p95": 177.78179999999995,
+          "min": 7.651,
+          "max": 407.37
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.2116501666666666,
+          "median": 1.105235,
+          "p95": 2.0913223499999996,
+          "min": 0.422202,
+          "max": 2.412715
+        },
+        "latest_transform_age_ms": {
+          "count": 2549,
+          "mean": 50.05850700666928,
+          "median": 50.048321,
+          "p95": 95.1902754,
+          "min": 0.422202,
+          "max": 100.504695
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.989157818050078,
+        "publisher_cpu_percent": 0.4067284056887741,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "python",
+      "target_hz": 10.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000086919,
+        "cpu_seconds": 0.027228479,
+        "cpu_percent": 0.9075896710711268,
+        "rss_mib": 68.71484375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.995320600702895,
+        "publisher_cpu_percent": 0.35459159475359175,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.00043974,
+        "cpu_seconds": 0.245444883,
+        "cpu_percent": 8.180297032061041,
+        "rss_mib": 68.98828125,
+        "lookup_hz": 856.541114870049,
+        "lookup_us": {
+          "count": 2570,
+          "mean": 56.88603891050584,
+          "median": 44.3935,
+          "p95": 150.6040999999998,
+          "min": 9.442,
+          "max": 442.493
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.2970939333333333,
+          "median": 1.182156,
+          "p95": 2.0715491999999993,
+          "min": 0.668855,
+          "max": 2.398336
+        },
+        "latest_transform_age_ms": {
+          "count": 2570,
+          "mean": 50.61743610272374,
+          "median": 50.718811,
+          "p95": 95.57632635,
+          "min": 0.668855,
+          "max": 100.412114
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.988932625582073,
+        "publisher_cpu_percent": 0.35323263107888353,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "shared",
+      "target_hz": 10.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000097496,
+        "cpu_seconds": 0.009373472,
+        "cpu_percent": 0.31243891281858527,
+        "rss_mib": 67.51953125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.99577661778271,
+        "publisher_cpu_percent": 0.3942056415463526,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000904461,
+        "cpu_seconds": 0.25634463,
+        "cpu_percent": 8.542245623993558,
+        "rss_mib": 67.88671875,
+        "lookup_hz": 852.4096762306089,
+        "lookup_us": {
+          "count": 2558,
+          "mean": 63.42327326035966,
+          "median": 43.876000000000005,
+          "p95": 195.76575000000003,
+          "min": 7.771,
+          "max": 483.591
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 0.9215381666666667,
+          "median": 0.9695910000000001,
+          "p95": 1.3704684,
+          "min": 0.466035,
+          "max": 1.65555
+        },
+        "latest_transform_age_ms": {
+          "count": 2558,
+          "mean": 49.846532123924945,
+          "median": 49.7127885,
+          "p95": 95.18681205,
+          "min": 0.466035,
+          "max": 100.261443
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.984993636272327,
+        "publisher_cpu_percent": 0.3613622117433227,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "python",
+      "target_hz": 10.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000226856,
+        "cpu_seconds": 0.046311654,
+        "cpu_percent": 1.5436050746423957,
+        "rss_mib": 69.1953125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.995529376208296,
+        "publisher_cpu_percent": 0.40178243118566886,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000015149,
+        "cpu_seconds": 0.250779429,
+        "cpu_percent": 8.359272088462378,
+        "rss_mib": 69.55078125,
+        "lookup_hz": 858.9956623582369,
+        "lookup_us": {
+          "count": 2577,
+          "mean": 54.49778424524641,
+          "median": 43.547,
+          "p95": 142.59319999999997,
+          "min": 9.683,
+          "max": 349.296
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.5066365,
+          "median": 1.539517,
+          "p95": 1.8890786,
+          "min": 0.921883,
+          "max": 2.057201
+        },
+        "latest_transform_age_ms": {
+          "count": 2577,
+          "mean": 50.40271074388824,
+          "median": 50.091225,
+          "p95": 95.55486099999999,
+          "min": 0.921883,
+          "max": 100.282465
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.990277824601192,
+        "publisher_cpu_percent": 0.3541295739653248,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "shared",
+      "target_hz": 100.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000244775,
+        "cpu_seconds": 0.067032559,
+        "cpu_percent": 2.2342363382667667,
+        "rss_mib": 67.15234375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.94640880223119,
+        "publisher_cpu_percent": 3.0330002406263095,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.001029465,
+        "cpu_seconds": 0.311889336,
+        "cpu_percent": 10.392744877631516,
+        "rss_mib": 67.44140625,
+        "lookup_hz": 854.7067031212905,
+        "lookup_us": {
+          "count": 2565,
+          "mean": 64.05938674463938,
+          "median": 44.503,
+          "p95": 183.5279999999998,
+          "min": 7.841,
+          "max": 426.285
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.0397841033333333,
+          "median": 1.0255005000000001,
+          "p95": 1.7085953500000002,
+          "min": 0.22091,
+          "max": 2.680942
+        },
+        "latest_transform_age_ms": {
+          "count": 2565,
+          "mean": 5.400870394152046,
+          "median": 5.383,
+          "p95": 9.938611599999998,
+          "min": 0.22091,
+          "max": 10.621982
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 100.17871593369472,
+        "publisher_cpu_percent": 2.998783663645918,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "python",
+      "target_hz": 100.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000169509,
+        "cpu_seconds": 0.242343051,
+        "cpu_percent": 8.077645288808247,
+        "rss_mib": 68.5390625,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.96647940673613,
+        "publisher_cpu_percent": 2.861464265238354,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.0000489,
+        "cpu_seconds": 0.449546244,
+        "cpu_percent": 14.984630550522027,
+        "rss_mib": 68.81640625,
+        "lookup_hz": 836.3197013222018,
+        "lookup_us": {
+          "count": 2509,
+          "mean": 63.781271024312474,
+          "median": 50.137,
+          "p95": 157.3466,
+          "min": 11.183,
+          "max": 466.604
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.21547532,
+          "median": 1.1178590000000002,
+          "p95": 1.9771096,
+          "min": 0.529295,
+          "max": 2.149812
+        },
+        "latest_transform_age_ms": {
+          "count": 2509,
+          "mean": 5.458006622160223,
+          "median": 5.441314,
+          "p95": 9.889524,
+          "min": 0.529295,
+          "max": 10.588859
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 100.1927037894264,
+        "publisher_cpu_percent": 2.813213499788356,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "shared",
+      "target_hz": 100.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000194261,
+        "cpu_seconds": 0.085531001,
+        "cpu_percent": 2.8508487637561015,
+        "rss_mib": 68.8984375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.95075296465453,
+        "publisher_cpu_percent": 3.0817531135115157,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000999812,
+        "cpu_seconds": 0.269771283,
+        "cpu_percent": 8.989380203266737,
+        "rss_mib": 70.19921875,
+        "lookup_hz": 854.7151485126451,
+        "lookup_us": {
+          "count": 2565,
+          "mean": 47.32216998050682,
+          "median": 37.792,
+          "p95": 147.2643999999999,
+          "min": 7.852,
+          "max": 277.841
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.1275442066666668,
+          "median": 1.017694,
+          "p95": 1.99811965,
+          "min": 0.236009,
+          "max": 2.357571
+        },
+        "latest_transform_age_ms": {
+          "count": 2565,
+          "mean": 5.41842718245614,
+          "median": 5.410987,
+          "p95": 9.956638,
+          "min": 0.236009,
+          "max": 10.864897
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 100.17812142590631,
+        "publisher_cpu_percent": 2.8545877511582574,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "python",
+      "target_hz": 100.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000183461,
+        "cpu_seconds": 0.425924655,
+        "cpu_percent": 14.196620324612875,
+        "rss_mib": 70.4140625,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.95868557587121,
+        "publisher_cpu_percent": 2.8850667919522177,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.0010614,
+        "cpu_seconds": 0.625778922,
+        "cpu_percent": 20.851919990707287,
+        "rss_mib": 71.66796875,
+        "lookup_hz": 810.7131696805669,
+        "lookup_us": {
+          "count": 2433,
+          "mean": 66.15120386354295,
+          "median": 51.562,
+          "p95": 158.9524,
+          "min": 12.309,
+          "max": 425.49
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.5885548266666667,
+          "median": 1.5387529999999998,
+          "p95": 2.2024586000000004,
+          "min": 0.934515,
+          "max": 2.502911
+        },
+        "latest_transform_age_ms": {
+          "count": 2433,
+          "mean": 5.6906649934237565,
+          "median": 5.713463,
+          "p95": 9.9648202,
+          "min": 0.934515,
+          "max": 10.701745
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 100.1917217193077,
+        "publisher_cpu_percent": 2.901886455305457,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "shared",
+      "target_hz": 1000.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000186614,
+        "cpu_seconds": 0.264208882,
+        "cpu_percent": 8.806414933227883,
+        "rss_mib": 67.67578125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 1000.0521723319401,
+        "publisher_cpu_percent": 9.137578869871858,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000624802,
+        "cpu_seconds": 0.428076014,
+        "cpu_percent": 14.266229277138395,
+        "rss_mib": 68.28125,
+        "lookup_hz": 903.811765533757,
+        "lookup_us": {
+          "count": 2712,
+          "mean": 40.02272160766962,
+          "median": 36.060500000000005,
+          "p95": 87.34979999999997,
+          "min": 7.575,
+          "max": 313.891
+        },
+        "update_latency_ms": {
+          "count": 2437,
+          "mean": 0.7000864751743947,
+          "median": 0.696936,
+          "p95": 1.1819442,
+          "min": 0.06141,
+          "max": 1.456253
+        },
+        "latest_transform_age_ms": {
+          "count": 2712,
+          "mean": 0.7142354008112094,
+          "median": 0.7161515,
+          "p95": 1.18116935,
+          "min": 0.06141,
+          "max": 3.576735
+        },
+        "sequence_advance": [
+          2999
+        ],
+        "publisher_hz": 999.9453112466824,
+        "publisher_cpu_percent": 9.003634506282431,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "python",
+      "target_hz": 1000.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.00018194,
+        "cpu_seconds": 0.990148976,
+        "cpu_percent": 33.00296434688891,
+        "rss_mib": 69.10546875,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 998.9749683789935,
+        "publisher_cpu_percent": 8.858929179378338,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000407238,
+        "cpu_seconds": 1.149619972,
+        "cpu_percent": 38.31546456228086,
+        "rss_mib": 69.6953125,
+        "lookup_hz": 814.8893820259475,
+        "lookup_us": {
+          "count": 2445,
+          "mean": 50.06562372188139,
+          "median": 46.537,
+          "p95": 95.55719999999984,
+          "min": 10.837,
+          "max": 268.508
+        },
+        "update_latency_ms": {
+          "count": 2254,
+          "mean": 0.732130793256433,
+          "median": 0.694679,
+          "p95": 1.1869155999999998,
+          "min": 0.192708,
+          "max": 1.540496
+        },
+        "latest_transform_age_ms": {
+          "count": 2445,
+          "mean": 0.7421773120654397,
+          "median": 0.712292,
+          "p95": 1.185784,
+          "min": 0.192708,
+          "max": 1.666202
+        },
+        "sequence_advance": [
+          3000
+        ],
+        "publisher_hz": 999.6898316751704,
+        "publisher_cpu_percent": 8.486130049610281,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "shared",
+      "target_hz": 1000.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.0000899,
+        "cpu_seconds": 0.289459074,
+        "cpu_percent": 9.648346671211419,
+        "rss_mib": 80.859375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 999.9321628827598,
+        "publisher_cpu_percent": 6.860330651350116,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.001014875,
+        "cpu_seconds": 0.516844594,
+        "cpu_percent": 17.222326963640924,
+        "rss_mib": 91.4375,
+        "lookup_hz": 872.0383300332692,
+        "lookup_us": {
+          "count": 2617,
+          "mean": 53.13914214749713,
+          "median": 40.985,
+          "p95": 153.60799999999998,
+          "min": 7.624,
+          "max": 522.378
+        },
+        "update_latency_ms": {
+          "count": 2276,
+          "mean": 0.6858940311950791,
+          "median": 0.6705475000000001,
+          "p95": 1.18959225,
+          "min": 0.060216,
+          "max": 1.584898
+        },
+        "latest_transform_age_ms": {
+          "count": 2617,
+          "mean": 0.7088251253343523,
+          "median": 0.710566,
+          "p95": 1.1880815999999998,
+          "min": 0.060216,
+          "max": 1.584898
+        },
+        "sequence_advance": [
+          2999
+        ],
+        "publisher_hz": 1000.3215759418598,
+        "publisher_cpu_percent": 6.583390207065076,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "python",
+      "target_hz": 1000.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000156868,
+        "cpu_seconds": 2.265093337,
+        "cpu_percent": 75.49916343241023,
+        "rss_mib": 82.390625,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 999.5830233256156,
+        "publisher_cpu_percent": 6.935322687278507,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000711303,
+        "cpu_seconds": 2.477199341,
+        "cpu_percent": 82.55373779288223,
+        "rss_mib": 92.88671875,
+        "lookup_hz": 718.4963104729572,
+        "lookup_us": {
+          "count": 2156,
+          "mean": 47.6872926716141,
+          "median": 41.9815,
+          "p95": 100.07275,
+          "min": 10.317,
+          "max": 224.785
+        },
+        "update_latency_ms": {
+          "count": 2078,
+          "mean": 0.9931922954764196,
+          "median": 0.904663,
+          "p95": 1.2163992999999995,
+          "min": 0.571752,
+          "max": 11.172443
+        },
+        "latest_transform_age_ms": {
+          "count": 2156,
+          "mean": 1.0010129819109461,
+          "median": 0.9114295,
+          "p95": 1.2485755,
+          "min": 0.571752,
+          "max": 11.172443
+        },
+        "sequence_advance": [
+          3000
+        ],
+        "publisher_hz": 1000.1637145266922,
+        "publisher_cpu_percent": 6.653811029488864,
+        "subscriptions": 1
+      },
+      "repetition": 2
+    },
+    {
+      "backend": "python",
+      "target_hz": 10.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000225707,
+        "cpu_seconds": 0.028259057,
+        "cpu_percent": 0.9418977023650974,
+        "rss_mib": 68.609375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.995315695299398,
+        "publisher_cpu_percent": 0.3784749610428406,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.0002183,
+        "cpu_seconds": 0.289136953,
+        "cpu_percent": 9.63719716661951,
+        "rss_mib": 68.8828125,
+        "lookup_hz": 837.272407811125,
+        "lookup_us": {
+          "count": 2512,
+          "mean": 69.29014132165605,
+          "median": 48.198,
+          "p95": 192.77569999999997,
+          "min": 10.481,
+          "max": 424.281
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.3571959666666666,
+          "median": 1.2878690000000002,
+          "p95": 2.0369583499999995,
+          "min": 0.757017,
+          "max": 2.297395
+        },
+        "latest_transform_age_ms": {
+          "count": 2512,
+          "mean": 50.733242267914015,
+          "median": 51.010268999999994,
+          "p95": 95.4911804,
+          "min": 0.757017,
+          "max": 100.690673
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.990103759924969,
+        "publisher_cpu_percent": 0.38475449386444177,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "shared",
+      "target_hz": 10.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.00008479,
+        "cpu_seconds": 0.008526406,
+        "cpu_percent": 0.2842055007385308,
+        "rss_mib": 67.25,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.995905567124744,
+        "publisher_cpu_percent": 0.3657982650068723,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000054672,
+        "cpu_seconds": 0.246832585,
+        "cpu_percent": 8.227602893498203,
+        "rss_mib": 67.5,
+        "lookup_hz": 829.6515470968724,
+        "lookup_us": {
+          "count": 2489,
+          "mean": 61.328539172358376,
+          "median": 42.527,
+          "p95": 181.7646,
+          "min": 7.587,
+          "max": 499.708
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.2004537333333334,
+          "median": 0.9912645,
+          "p95": 2.03093425,
+          "min": 0.417766,
+          "max": 2.154015
+        },
+        "latest_transform_age_ms": {
+          "count": 2489,
+          "mean": 50.492149604660504,
+          "median": 50.370529,
+          "p95": 95.661584,
+          "min": 0.417766,
+          "max": 100.454625
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.987083697995327,
+        "publisher_cpu_percent": 0.33485726221287526,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "python",
+      "target_hz": 10.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000136609,
+        "cpu_seconds": 0.045657849,
+        "cpu_percent": 1.5218590001212842,
+        "rss_mib": 68.99609375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.994951533322267,
+        "publisher_cpu_percent": 0.4028194352318986,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000216026,
+        "cpu_seconds": 0.300000337,
+        "cpu_percent": 9.999291197706574,
+        "rss_mib": 69.33984375,
+        "lookup_hz": 843.9392290613677,
+        "lookup_us": {
+          "count": 2532,
+          "mean": 66.30063546603475,
+          "median": 48.111000000000004,
+          "p95": 183.36059999999972,
+          "min": 10.98,
+          "max": 450.913
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.8723110333333333,
+          "median": 1.8482215,
+          "p95": 2.2408291499999997,
+          "min": 1.365772,
+          "max": 2.305623
+        },
+        "latest_transform_age_ms": {
+          "count": 2532,
+          "mean": 50.63007751974723,
+          "median": 50.5727045,
+          "p95": 95.30853104999998,
+          "min": 1.365772,
+          "max": 100.409238
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.989601198097892,
+        "publisher_cpu_percent": 0.36830014663056304,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "shared",
+      "target_hz": 10.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000087604,
+        "cpu_seconds": 0.009200895,
+        "cpu_percent": 0.3066875443147893,
+        "rss_mib": 67.61328125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 9.994848012332556,
+        "publisher_cpu_percent": 0.39856915181787095,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000542928,
+        "cpu_seconds": 0.24811837,
+        "cpu_percent": 8.269115821828363,
+        "rss_mib": 67.9765625,
+        "lookup_hz": 850.8460172911747,
+        "lookup_us": {
+          "count": 2553,
+          "mean": 61.19861731296514,
+          "median": 42.543,
+          "p95": 187.34260000000006,
+          "min": 7.977,
+          "max": 469.365
+        },
+        "update_latency_ms": {
+          "count": 30,
+          "mean": 1.4320889333333333,
+          "median": 1.4629255,
+          "p95": 2.1577770999999997,
+          "min": 0.513749,
+          "max": 2.296056
+        },
+        "latest_transform_age_ms": {
+          "count": 2553,
+          "mean": 50.600050358793574,
+          "median": 50.855746,
+          "p95": 95.7175268,
+          "min": 0.513749,
+          "max": 100.637443
+        },
+        "sequence_advance": [
+          30
+        ],
+        "publisher_hz": 9.987933717107435,
+        "publisher_cpu_percent": 0.39449548219756053,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "python",
+      "target_hz": 100.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000077213,
+        "cpu_seconds": 0.249717725,
+        "cpu_percent": 8.32370993379496,
+        "rss_mib": 68.9609375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.96525294444204,
+        "publisher_cpu_percent": 2.863657317534788,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000947519,
+        "cpu_seconds": 0.45899328,
+        "cpu_percent": 15.294945249590684,
+        "rss_mib": 69.234375,
+        "lookup_hz": 840.4012346208577,
+        "lookup_us": {
+          "count": 2522,
+          "mean": 65.1792394924663,
+          "median": 49.522999999999996,
+          "p95": 165.0527,
+          "min": 10.542,
+          "max": 508.072
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.1971221833333334,
+          "median": 1.105402,
+          "p95": 2.1023331,
+          "min": 0.544163,
+          "max": 2.354547
+        },
+        "latest_transform_age_ms": {
+          "count": 2522,
+          "mean": 5.397727241078509,
+          "median": 5.3680335,
+          "p95": 9.88880625,
+          "min": 0.544163,
+          "max": 11.02584
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 99.8702661274141,
+        "publisher_cpu_percent": 2.8384313428965586,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "shared",
+      "target_hz": 100.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.00008846,
+        "cpu_seconds": 0.06945569,
+        "cpu_percent": 2.315121401453609,
+        "rss_mib": 67.15234375,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.9574836507549,
+        "publisher_cpu_percent": 2.7782836061450666,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.00100241,
+        "cpu_seconds": 0.261133246,
+        "cpu_percent": 8.701534031757076,
+        "rss_mib": 67.44140625,
+        "lookup_hz": 864.3778463343521,
+        "lookup_us": {
+          "count": 2594,
+          "mean": 48.499714726291444,
+          "median": 38.3155,
+          "p95": 128.58919999999995,
+          "min": 7.527,
+          "max": 461.623
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.0733465,
+          "median": 0.98017,
+          "p95": 1.9224457000000004,
+          "min": 0.251171,
+          "max": 2.305302
+        },
+        "latest_transform_age_ms": {
+          "count": 2594,
+          "mean": 5.371840713184271,
+          "median": 5.39622,
+          "p95": 9.88431185,
+          "min": 0.251171,
+          "max": 10.809762
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 100.15869166399963,
+        "publisher_cpu_percent": 2.63796135289967,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "python",
+      "target_hz": 100.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000069213,
+        "cpu_seconds": 0.44843793,
+        "cpu_percent": 14.947586144240066,
+        "rss_mib": 70.3203125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.96686764783259,
+        "publisher_cpu_percent": 2.998800097687623,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000023876,
+        "cpu_seconds": 0.633777665,
+        "cpu_percent": 21.12575403383223,
+        "rss_mib": 71.58984375,
+        "lookup_hz": 783.6604297745262,
+        "lookup_us": {
+          "count": 2351,
+          "mean": 69.29206039982986,
+          "median": 52.294,
+          "p95": 178.392,
+          "min": 10.907,
+          "max": 404.223
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.6248911866666667,
+          "median": 1.6208055,
+          "p95": 2.20386015,
+          "min": 0.917485,
+          "max": 2.651249
+        },
+        "latest_transform_age_ms": {
+          "count": 2351,
+          "mean": 5.64624669289664,
+          "median": 5.607069,
+          "p95": 9.8847985,
+          "min": 0.917485,
+          "max": 10.536069
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 99.91447018278461,
+        "publisher_cpu_percent": 2.841781082525998,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "shared",
+      "target_hz": 100.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000117912,
+        "cpu_seconds": 0.078577252,
+        "cpu_percent": 2.6191387907023036,
+        "rss_mib": 68.51171875,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 99.95133978968813,
+        "publisher_cpu_percent": 2.755981314146336,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000037331,
+        "cpu_seconds": 0.307024543,
+        "cpu_percent": 10.234024084548967,
+        "rss_mib": 69.89453125,
+        "lookup_hz": 852.6560564989182,
+        "lookup_us": {
+          "count": 2558,
+          "mean": 60.63040734949179,
+          "median": 44.217,
+          "p95": 174.34085000000005,
+          "min": 8.125,
+          "max": 416.274
+        },
+        "update_latency_ms": {
+          "count": 300,
+          "mean": 1.1355326466666666,
+          "median": 1.016379,
+          "p95": 2.0316008,
+          "min": 0.2092,
+          "max": 3.264444
+        },
+        "latest_transform_age_ms": {
+          "count": 2558,
+          "mean": 5.408156817435496,
+          "median": 5.405352499999999,
+          "p95": 9.96249,
+          "min": 0.2092,
+          "max": 10.845708
+        },
+        "sequence_advance": [
+          300
+        ],
+        "publisher_hz": 100.21370369221471,
+        "publisher_cpu_percent": 2.729549546300335,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "python",
+      "target_hz": 1000.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000251349,
+        "cpu_seconds": 1.052766552,
+        "cpu_percent": 35.08927851497818,
+        "rss_mib": 69.30078125,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 999.6192173839668,
+        "publisher_cpu_percent": 9.098695721735677,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000557693,
+        "cpu_seconds": 1.246972723,
+        "cpu_percent": 41.55803189217332,
+        "rss_mib": 69.9375,
+        "lookup_hz": 858.1738008261652,
+        "lookup_us": {
+          "count": 2575,
+          "mean": 51.3041386407767,
+          "median": 46.611,
+          "p95": 97.10579999999999,
+          "min": 10.821,
+          "max": 282.291
+        },
+        "update_latency_ms": {
+          "count": 2145,
+          "mean": 0.7093938410256411,
+          "median": 0.656736,
+          "p95": 1.172963,
+          "min": 0.221809,
+          "max": 1.577032
+        },
+        "latest_transform_age_ms": {
+          "count": 2575,
+          "mean": 0.7559920302912622,
+          "median": 0.729143,
+          "p95": 1.1814882,
+          "min": 0.221809,
+          "max": 1.577032
+        },
+        "sequence_advance": [
+          2999
+        ],
+        "publisher_hz": 999.9773174252965,
+        "publisher_cpu_percent": 8.401663518857465,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "shared",
+      "target_hz": 1000.0,
+      "transforms_per_message": 1,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000193774,
+        "cpu_seconds": 0.253007949,
+        "cpu_percent": 8.433053597824046,
+        "rss_mib": 67.57421875,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 1000.1646543550944,
+        "publisher_cpu_percent": 6.789480325070264,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000561123,
+        "cpu_seconds": 0.41231037,
+        "cpu_percent": 13.741108849259726,
+        "rss_mib": 68.23046875,
+        "lookup_hz": 858.1728198309393,
+        "lookup_us": {
+          "count": 2575,
+          "mean": 51.591601165048544,
+          "median": 40.512,
+          "p95": 133.86249999999995,
+          "min": 8.101,
+          "max": 368.494
+        },
+        "update_latency_ms": {
+          "count": 2278,
+          "mean": 0.6120413757682177,
+          "median": 0.620609,
+          "p95": 1.03994075,
+          "min": 0.047368,
+          "max": 1.393734
+        },
+        "latest_transform_age_ms": {
+          "count": 2575,
+          "mean": 0.6630623110679612,
+          "median": 0.67966,
+          "p95": 1.1017604999999997,
+          "min": 0.047368,
+          "max": 1.393734
+        },
+        "sequence_advance": [
+          3000
+        ],
+        "publisher_hz": 999.9749783225049,
+        "publisher_cpu_percent": 6.350647982970394,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "python",
+      "target_hz": 1000.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000124075,
+        "cpu_seconds": 2.20489375,
+        "cpu_percent": 73.49341876802212,
+        "rss_mib": 82.63671875,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 999.9263645165211,
+        "publisher_cpu_percent": 7.167291148216477,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000957543,
+        "cpu_seconds": 2.409598169,
+        "cpu_percent": 80.29431054833154,
+        "rss_mib": 93.15625,
+        "lookup_hz": 688.1137005142895,
+        "lookup_us": {
+          "count": 2065,
+          "mean": 50.88707263922518,
+          "median": 45.983,
+          "p95": 103.14959999999996,
+          "min": 11.15,
+          "max": 254.798
+        },
+        "update_latency_ms": {
+          "count": 1948,
+          "mean": 0.9646937797741273,
+          "median": 0.879731,
+          "p95": 1.20808045,
+          "min": 0.57203,
+          "max": 10.814858
+        },
+        "latest_transform_age_ms": {
+          "count": 2065,
+          "mean": 0.9740679089588378,
+          "median": 0.890573,
+          "p95": 1.2219064,
+          "min": 0.57203,
+          "max": 10.814858
+        },
+        "sequence_advance": [
+          3000
+        ],
+        "publisher_hz": 999.8918316683759,
+        "publisher_cpu_percent": 7.233620661351677,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    },
+    {
+      "backend": "shared",
+      "target_hz": 1000.0,
+      "transforms_per_message": 32,
+      "buffers": 1,
+      "listen": {
+        "wall_seconds": 3.000073708,
+        "cpu_seconds": 0.351214126,
+        "cpu_percent": 11.706849903835762,
+        "rss_mib": 81.1875,
+        "lookup_hz": 0.0,
+        "lookup_us": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "update_latency_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "latest_transform_age_ms": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "min": null,
+          "max": null
+        },
+        "sequence_advance": [
+          0
+        ],
+        "publisher_hz": 1000.0198471116607,
+        "publisher_cpu_percent": 8.607716852920946,
+        "subscriptions": 1
+      },
+      "lookup": {
+        "wall_seconds": 3.000867494,
+        "cpu_seconds": 0.548960906,
+        "cpu_percent": 18.29340705971205,
+        "rss_mib": 91.8046875,
+        "lookup_hz": 868.4155515731678,
+        "lookup_us": {
+          "count": 2606,
+          "mean": 49.60447620874904,
+          "median": 40.4585,
+          "p95": 122.186,
+          "min": 8.015,
+          "max": 318.848
+        },
+        "update_latency_ms": {
+          "count": 2171,
+          "mean": 0.6741807503454629,
+          "median": 0.635058,
+          "p95": 1.1739145,
+          "min": 0.092454,
+          "max": 1.592669
+        },
+        "latest_transform_age_ms": {
+          "count": 2606,
+          "mean": 0.7177353545663853,
+          "median": 0.7054050000000001,
+          "p95": 1.18403475,
+          "min": 0.092454,
+          "max": 1.592669
+        },
+        "sequence_advance": [
+          2999
+        ],
+        "publisher_hz": 1000.1003232084953,
+        "publisher_cpu_percent": 8.462097811389805,
+        "subscriptions": 1
+      },
+      "repetition": 3
+    }
+  ]
+}

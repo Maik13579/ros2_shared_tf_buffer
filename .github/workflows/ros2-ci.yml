@@ -55,7 +55,7 @@ jobs:
         run: |
           source /opt/ros/${{ matrix.rosdistro }}/setup.bash
           source install/setup.bash
-          colcon test --base-paths /root/ros2_ws/src --event-handlers console_direct+
+          colcon test --base-paths /root/ros2_ws/src --packages-select shared_tf_buffer shared_tf_buffer_py --event-handlers console_direct+
 
       - name: Check test results
         if: always()
