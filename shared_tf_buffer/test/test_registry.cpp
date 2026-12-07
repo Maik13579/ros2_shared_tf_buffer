@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "fixture.hpp"
 #include <vector>
+#include <tf2_msgs/srv/frame_graph.hpp>
 
 std::shared_ptr<tf2_ros::Buffer> consumer_a();
 std::shared_ptr<tf2_ros::Buffer> consumer_b();
@@ -21,9 +22,14 @@ TEST_F(BufferTest, SharesBetweenLibrariesAndUsesTheDefaultContext)
   const auto name = listener_name();
   EXPECT_EQ(name.find("shared_tf_buffer_"), 0u);
   wait([&]() {return helper_->count_subscribers(ns_ + "/tf") == 1u;});
-  wait([&]() {
-      return helper_->get_service_names_and_types().count("/" + name + "/tf2_frames") == 1u;
-    });
+  const auto service_name = "/" + name + "/tf2_frames";
+  auto client = helper_->create_client<tf2_msgs::srv::FrameGraph>(service_name);
+  ASSERT_TRUE(client->wait_for_service(5s)) << service_name;
+  ASSERT_TRUE(buffer_->setTransform(transform("map", "base", 1), "test", true));
+  auto response = client->async_send_request(std::make_shared<tf2_msgs::srv::FrameGraph::Request>());
+  ASSERT_EQ(rclcpp::spin_until_future_complete(helper_, response, 5s),
+    rclcpp::FutureReturnCode::SUCCESS);
+  EXPECT_EQ(response.get()->frame_yaml, buffer_->allFramesAsYAML());
 }
 
 TEST_F(BufferTest, ConcurrentFirstAcquisitionCreatesOneInstance)

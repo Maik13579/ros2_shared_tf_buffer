@@ -12,6 +12,7 @@
 #include <type_traits>
 #include <utility>
 #include <rclcpp/rclcpp.hpp>
+#include <tf2_msgs/srv/frame_graph.hpp>
 #include <tf2_ros/create_timer_ros.hpp>
 #include <tf2_ros/transform_listener.hpp>
 
@@ -69,13 +70,19 @@ struct Runtime
     options.start_parameter_services(false).start_parameter_event_publisher(false);
     options.append_parameter_override("use_sim_time", configuration.use_sim_time);
     options.arguments({"--ros-args", "-r", "/tf:=" + dynamic_topic,
-        "-r", "/tf_static:=" + configuration.tf_static_topic,
-        "-r", "tf2_frames:=~/tf2_frames"});
+        "-r", "/tf_static:=" + configuration.tf_static_topic});
     node = std::make_shared<rclcpp::Node>(name, options);
     rclcpp::ExecutorOptions executor_options;
     executor_options.context = std::move(context);
     executor = std::make_shared<rclcpp::executors::SingleThreadedExecutor>(executor_options);
-    buffer = std::make_unique<tf2_ros::Buffer>(node->get_clock(), configuration.cache_time, node);
+    buffer = std::make_unique<tf2_ros::Buffer>(node->get_clock(), configuration.cache_time);
+    // Own the diagnostic service here so it is available across TF2 constructor versions.
+    frames_service = node->create_service<tf2_msgs::srv::FrameGraph>("~/tf2_frames",
+      [buffer = buffer.get()](
+        const tf2_msgs::srv::FrameGraph::Request::SharedPtr,
+        tf2_msgs::srv::FrameGraph::Response::SharedPtr response) {
+        response->frame_yaml = buffer->allFramesAsYAML();
+      });
     buffer->setCreateTimerInterface(TimerFactory<tf2_ros::CreateTimerROS>::make(node));
     listener = std::make_unique<tf2_ros::TransformListener>(*buffer, node, false);
     executor->add_node(node);
@@ -91,6 +98,7 @@ struct Runtime
   rclcpp::Node::SharedPtr node;
   std::shared_ptr<rclcpp::executors::SingleThreadedExecutor> executor;
   std::unique_ptr<tf2_ros::Buffer> buffer;
+  rclcpp::Service<tf2_msgs::srv::FrameGraph>::SharedPtr frames_service;
   std::unique_ptr<tf2_ros::TransformListener> listener;
   std::exception_ptr failure;
   std::atomic<bool> finished{false};

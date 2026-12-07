@@ -7,6 +7,7 @@ find_package(ament_cmake REQUIRED)
 find_package(Threads REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(tf2 REQUIRED)
+find_package(tf2_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED
@@ -16,7 +17,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 target_link_libraries(${PROJECT_NAME} PUBLIC
-  rclcpp::rclcpp tf2::tf2 tf2_ros::tf2_ros PRIVATE Threads::Threads)
+  rclcpp::rclcpp tf2::tf2 tf2_ros::tf2_ros PRIVATE Threads::Threads ${tf2_msgs_TARGETS})
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
 endif()
@@ -29,7 +30,6 @@ install(FILES README.md ../LICENSE DESTINATION share/${PROJECT_NAME})
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   find_package(geometry_msgs REQUIRED)
-  find_package(tf2_msgs REQUIRED)
   find_package(rosgraph_msgs REQUIRED)
   foreach(consumer IN ITEMS a b)
     add_library(test_consumer_${consumer} SHARED test/consumer.cpp)
